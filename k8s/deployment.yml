@@ -6,7 +6,7 @@ metadata:
   labels:
     app: demo-web
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: demo-web
@@ -17,13 +17,13 @@ spec:
     spec:
       containers:
         - name: web
-          image: demo-web:1.0.0
+          image: demo-web:1.2.0-lyapunov
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
           env:
             - name: APP_VERSION
-              value: "1.0.0"
+              value: "1.2.0-lyapunov"
           livenessProbe:
             httpGet:
               path: /
